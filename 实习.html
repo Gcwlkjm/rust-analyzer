@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢欢回国倒计时</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://n.sinaimg.cn/sinakd20101/781/w1920h1261/20230517/0089-0e5830c283df7e0e82c2200182917ab0.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* 修改为flex-start以将内容移到顶部区域 */
+            align-items: center;
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px; /* 将容器从顶部向下移动一定的距离 */
+            max-width: 80%; /* 设置容器的最大宽度 */
+            
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #FF69B4; /* 粉色 */
+        }
+
+        #countdown {
+            font-size: 32px;
+            color: #FF69B4; /* 粉色 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>欢欢回国倒计时</h1>
+        <div id="countdown">加载中...</div>
+    </div>
+
+    <script>
+        // 设置目标日期：2025 年 8 月 21 日中午 12:00:00
+        const targetDate = new Date('2025-08-21T12:00:00');
+
+        // 更新倒计时的函数
+        function updateCountdown() {
+            const currentDate = new Date();
+            const difference = targetDate - currentDate;
+
+            // 如果目标日期已过，显示“欢欢已经回国啦！”
+            if (difference <= 0) {
+                document.getElementById('countdown').textContent = '欢欢已经回国啦！';
+                return;
+            }
+
+            // 计算剩余天数和小时数
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+            // 更新倒计时显示
+            document.getElementById('countdown').textContent = `还剩 ${days} 天 ${hours} 小时 ${minutes} 分钟`;
+        }
+
+        // 初始更新倒计时
+        updateCountdown();
+
+        // 每分钟更新一次倒计时
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>
